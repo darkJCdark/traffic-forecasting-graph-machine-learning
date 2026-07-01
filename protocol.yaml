@@ -30,6 +30,9 @@ normalization:
   # Metrics are computed on DENORMALIZED (real-scale) values, never on z-scores.
 
 task:
+  horizon_indexing: zero_based   # verified: array index 0 = t+1 (5 min ahead).
+                                 # step k (1-based) = index k-1. idx2=15min, idx5=30min, idx11=60min.
+                                 # anchor = forecast start (first predicted step).
   # ---- The part that is IDENTICAL for every model (fairness core) ----
   output_len: 12             # predict 12 steps ahead for ALL models
   horizons_steps: [3, 6, 12] # report at step 3, 6, 12

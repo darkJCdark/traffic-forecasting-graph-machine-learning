@@ -1,0 +1,26 @@
+[DEBUG OVERRIDE] max_epochs=3, early_stop=3 (published: max_epochs=300, early_stop=20) -- for plumbing verification only, NOT the reported run.
+=== Phase D: STAEformer on our fixed PEMS04 split ===
+in_steps=12, out_steps=12, scaler(mean=207.2370, std=156.4841)
+[bridge] train: dropped 12 anchor(s) with < 12-step history available (STAEformer's own input_len filter).
+train: x=(10183, 12, 307, 3) y=(10183, 12, 307, 1)
+val: x=(3398, 12, 307, 3) y=(3398, 12, 307, 1)
+test: x=(3388, 12, 307, 3) y=(3388, 12, 307, 1)
+[OK] Bridge-windowed test targets exactly match test_targets.npy / test_anchors.npy.
+Device: cuda:0 (NVIDIA GeForce RTX 3070)
+
+Training (published config: lr=0.001, batch_size=16, max_epochs=3, early_stop=3)...
+
+2026-07-01 13:02:56.798010 Epoch 1  	Train Loss = 31.13159 Val Loss = 22.91541
+2026-07-01 13:05:05.556727 Epoch 2  	Train Loss = 22.76551 Val Loss = 23.34506
+2026-07-01 13:07:14.630384 Epoch 3  	Train Loss = 21.50834 Val Loss = 21.37227
+Early stopping at epoch: 3
+Best at epoch 3:
+Train Loss = 21.50834
+Train RMSE = 33.47216, MAE = 21.22565, MAPE = 16.05000
+Val Loss = 21.37227
+Val RMSE = 34.43395, MAE = 21.99413, MAPE = 15.49294
+
+=== Predicting on our test anchors ===
+Raw prediction array shape from STAEformer's predict(): (3388, 12, 307)
+Prediction value range: min=-31.45, max=809.19, mean=217.87 (should be real flow scale, not z-scores)
+Saved predictions to /home/lmthelex/Repositories/ta-temas-avanzados-ia/predictions/staeformer_preds.npy, shape=(3388, 12, 307), row order = test_anchors.npy order (DataLoader shuffle=False).
