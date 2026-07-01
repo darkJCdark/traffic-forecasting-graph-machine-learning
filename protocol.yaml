@@ -13,8 +13,8 @@ dataset:
   freq_minutes: 5
   steps_per_day: 288         # 24h * 60 / 5
   raw_files:
-    traffic: data/raw/PEMS04.npz        # [T, N, C] time series — the actual data
-    adjacency: data/raw/PEMS04.csv      # edge list (from, to, cost) — builds A
+    traffic: dataset/raw/PEMS04/PEMS04.npz   # [T, N, C] time series — the actual data
+    adjacency: dataset/raw/PEMS04/PEMS04.csv # edge list (from, to, cost) — builds A
 
 split:
   # Chronological (NO shuffling — time series). Standard PEMS04 convention.
@@ -77,11 +77,14 @@ metrics:
   report_average: true       # plus average over all 12 steps (common secondary report)
 
 evaluation_seam:
+  # NOTE: output dir is PEMS04_protocol/, distinct from the pre-existing
+  # dataset/processed/PEMS04/ (STD-MAE's own pickled preprocessing artifacts,
+  # not produced by or used by this protocol) to avoid collisions.
   # Every model writes raw predictions here; evaluator reads ONLY from here.
   predictions_dir: predictions/
   prediction_format: npy
   prediction_shape: [num_test_targets, output_len, num_nodes]   # denormalized flow
-  ground_truth_file: data/processed/test_targets.npy            # same shape, aligned
+  ground_truth_file: dataset/processed/PEMS04_protocol/test_targets.npy  # same shape, aligned
   # Alignment contract: prediction row i corresponds to ground_truth row i,
   # same anchor, same node order. Evaluator MUST assert shapes match before scoring.
 
