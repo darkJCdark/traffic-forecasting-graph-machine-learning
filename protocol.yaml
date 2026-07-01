@@ -1,0 +1,96 @@
+# ============================================================================
+# protocol.yaml — FROZEN experimental protocol. Single source of truth.
+# Every model (baselines + LSTTN + LSTTN-alter) and the evaluator MUST obey this.
+# Do not change after runs begin. If it changes, all results are invalidated.
+# ============================================================================
+
+dataset:
+  name: PEMS04
+  # PEMS04: 307 sensors, 3 channels (flow, occupancy, speed), 5-min interval.
+  channel_used: 0            # channel 0 = flow. Forecast target is flow.
+                             # (All models predict flow; keep this identical everywhere.)
+  num_nodes: 307
+  freq_minutes: 5
+  steps_per_day: 288         # 24h * 60 / 5
+  raw_files:
+    traffic: data/raw/PEMS04.npz        # [T, N, C] time series — the actual data
+    adjacency: data/raw/PEMS04.csv      # edge list (from, to, cost) — builds A
+
+split:
+  # Chronological (NO shuffling — time series). Standard PEMS04 convention.
+  ratios: {train: 0.6, val: 0.2, test: 0.2}   # 6:2:2
+  order: chronological
+  # Split boundaries are computed on the FULL series and shared by all models.
+  # See `long_history_alignment` below for how long-input models handle boundaries.
+
+normalization:
+  method: zscore
+  fit_on: train_only         # mean/std computed on TRAIN split only, then applied
+                             # to val/test. Prevents leakage. Same scaler for all models.
+  # Metrics are computed on DENORMALIZED (real-scale) values, never on z-scores.
+
+task:
+  # ---- The part that is IDENTICAL for every model (fairness core) ----
+  output_len: 12             # predict 12 steps ahead for ALL models
+  horizons_steps: [3, 6, 12] # report at step 3, 6, 12
+  horizons_minutes: [15, 30, 60]
+  # Every model predicts the SAME 12-step targets on the SAME test anchors.
+
+  # ---- The part that DIFFERS by model design (the experiment) ----
+  input_len_by_model:
+    # 12->12 baselines: 1 hour of history in.
+    staeformer: 12
+    stdmae: 12               # STD-MAE forecasting stage uses 12-step input
+                             # (its long window is internal pretraining context, not the forecast input)
+    pdformer: 12
+    # LSTTN: long history in, still predicts 12. THIS DIFFERENCE IS INTENTIONAL.
+    lsttn: 4032              # 288 * 7 * 2 = 2 weeks
+    lsttn_alter: 4032        # keep same long input as vanilla LSTTN for its own comparison
+  # NOTE: differing input_len is a DESIGN VARIABLE, not a protocol violation.
+  # The report explicitly compares "12->12 models" vs "4032->12 LSTTN" to show
+  # whether long history yields a gain. Output/target/scoring stay identical.
+
+long_history_alignment:
+  # THE SUBTLE FAIRNESS RULE. A 4032->12 model cannot predict test targets whose
+  # forecast anchor is < 4032 steps into the series; a 12->12 model only needs 12.
+  # To keep all models scored on the SAME targets:
+  policy: common_evaluable_targets
+  # Define the evaluation target set by the FORECAST ANCHOR (the first predicted step),
+  # and score every model ONLY on anchors that ALL models can produce.
+  # Concretely: an anchor is evaluable iff (anchor - max_input_len) >= start_of_data
+  # available to that split. Use max_input_len = 4032 (the largest) so the evaluable
+  # target set is identical across models.
+  # RESULT: possibly a few early test targets are dropped for everyone equally.
+  #   -> Every model reports on the exact same list of (anchor, node) test targets.
+  # Long-history windows may cross the train/test split boundary (read real data
+  # from before the test split); this is allowed and is how STEP/STD-MAE operate.
+  # It is NOT leakage: the model only READS past inputs, never future targets.
+
+metrics:
+  # Borrowed, tested implementation (do NOT re-author masking). Applied by src/evaluator.
+  compute_on: denormalized
+  list: [MAE, RMSE, MAPE]
+  missing_value_handling: mask_zeros
+  # Standard PEMS/METR convention: zeros in ground truth = missing sensor readings,
+  # excluded from metric computation. MAPE also guards against divide-by-zero.
+  report_per_horizon: true   # separate MAE/RMSE/MAPE at 15/30/60 min
+  report_average: true       # plus average over all 12 steps (common secondary report)
+
+evaluation_seam:
+  # Every model writes raw predictions here; evaluator reads ONLY from here.
+  predictions_dir: predictions/
+  prediction_format: npy
+  prediction_shape: [num_test_targets, output_len, num_nodes]   # denormalized flow
+  ground_truth_file: data/processed/test_targets.npy            # same shape, aligned
+  # Alignment contract: prediction row i corresponds to ground_truth row i,
+  # same anchor, same node order. Evaluator MUST assert shapes match before scoring.
+
+reproducibility:
+  seed: 42                   # fix across all runs where the framework allows
+  # Note in report: some frameworks don't fully honor seeds; single-seed results
+  # should be read with that caveat (differences < ~1% MAE are within noise).
+
+reporting:
+  # Every number in the final table labeled by provenance:
+  provenance_labels: [rerun_ours, rescored_from_preds, inherited_published]
+  # In this project all five models are rerun under this protocol -> all "rerun_ours".
