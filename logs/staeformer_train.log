@@ -1,0 +1,79 @@
+nohup: no se tendrá en cuenta la entrada
+=== Phase D: STAEformer on our fixed PEMS04 split ===
+in_steps=12, out_steps=12, scaler(mean=207.2370, std=156.4841)
+[bridge] train: dropped 12 anchor(s) with < 12-step history available (STAEformer's own input_len filter).
+train: x=(10183, 12, 307, 3) y=(10183, 12, 307, 1)
+val: x=(3398, 12, 307, 3) y=(3398, 12, 307, 1)
+test: x=(3388, 12, 307, 3) y=(3388, 12, 307, 1)
+[OK] Bridge-windowed test targets exactly match test_targets.npy / test_anchors.npy.
+Device: cuda:0 (NVIDIA GeForce RTX 3080)
+
+Training (published config: lr=0.001, batch_size=16, max_epochs=300, early_stop=20)...
+
+2026-07-01 13:33:53.022521 Epoch 1  	Train Loss = 31.33332 Val Loss = 23.31270
+2026-07-01 13:35:16.747242 Epoch 2  	Train Loss = 23.01859 Val Loss = 21.75100
+2026-07-01 13:36:41.127911 Epoch 3  	Train Loss = 21.30641 Val Loss = 21.00398
+2026-07-01 13:38:06.574572 Epoch 4  	Train Loss = 20.26143 Val Loss = 20.53299
+2026-07-01 13:39:32.660795 Epoch 5  	Train Loss = 19.85555 Val Loss = 19.81771
+2026-07-01 13:40:59.153513 Epoch 6  	Train Loss = 19.32549 Val Loss = 19.27511
+2026-07-01 13:42:25.935500 Epoch 7  	Train Loss = 19.07540 Val Loss = 19.12647
+2026-07-01 13:43:52.926616 Epoch 8  	Train Loss = 18.50908 Val Loss = 18.97755
+2026-07-01 13:45:20.083619 Epoch 9  	Train Loss = 18.36925 Val Loss = 18.81273
+2026-07-01 13:46:47.395044 Epoch 10  	Train Loss = 18.15500 Val Loss = 18.94943
+2026-07-01 13:48:14.830006 Epoch 11  	Train Loss = 17.93847 Val Loss = 18.89931
+2026-07-01 13:49:42.354370 Epoch 12  	Train Loss = 17.68359 Val Loss = 18.51842
+2026-07-01 13:51:09.981882 Epoch 13  	Train Loss = 17.70467 Val Loss = 19.18992
+2026-07-01 13:52:37.647875 Epoch 14  	Train Loss = 17.53757 Val Loss = 18.38779
+2026-07-01 13:54:05.345235 Epoch 15  	Train Loss = 17.29525 Val Loss = 18.24148
+2026-07-01 13:55:33.076339 Epoch 16  	Train Loss = 16.59467 Val Loss = 17.63059
+2026-07-01 13:57:00.859824 Epoch 17  	Train Loss = 16.46858 Val Loss = 17.61710
+2026-07-01 13:58:28.640293 Epoch 18  	Train Loss = 16.42022 Val Loss = 17.60440
+2026-07-01 13:59:56.397582 Epoch 19  	Train Loss = 16.37658 Val Loss = 17.61172
+2026-07-01 14:01:24.132528 Epoch 20  	Train Loss = 16.34829 Val Loss = 17.67709
+2026-07-01 14:02:51.856233 Epoch 21  	Train Loss = 16.30371 Val Loss = 17.61137
+2026-07-01 14:04:19.588464 Epoch 22  	Train Loss = 16.27365 Val Loss = 17.65100
+2026-07-01 14:05:47.306460 Epoch 23  	Train Loss = 16.24585 Val Loss = 17.61531
+2026-07-01 14:07:14.998876 Epoch 24  	Train Loss = 16.21310 Val Loss = 17.62444
+2026-07-01 14:08:42.669414 Epoch 25  	Train Loss = 16.19491 Val Loss = 17.66669
+2026-07-01 14:10:10.340269 Epoch 26  	Train Loss = 16.16162 Val Loss = 17.61199
+2026-07-01 14:11:37.965260 Epoch 27  	Train Loss = 16.13795 Val Loss = 17.58946
+2026-07-01 14:13:05.571966 Epoch 28  	Train Loss = 16.11136 Val Loss = 17.59328
+2026-07-01 14:14:33.204492 Epoch 29  	Train Loss = 16.09138 Val Loss = 17.62713
+2026-07-01 14:16:00.850664 Epoch 30  	Train Loss = 16.06330 Val Loss = 17.62544
+2026-07-01 14:17:28.474667 Epoch 31  	Train Loss = 15.97628 Val Loss = 17.56018
+2026-07-01 14:18:56.056004 Epoch 32  	Train Loss = 15.95914 Val Loss = 17.55068
+2026-07-01 14:20:23.630089 Epoch 33  	Train Loss = 15.95508 Val Loss = 17.54492
+2026-07-01 14:21:51.169095 Epoch 34  	Train Loss = 15.95478 Val Loss = 17.55408
+2026-07-01 14:23:18.755370 Epoch 35  	Train Loss = 15.94948 Val Loss = 17.55194
+2026-07-01 14:24:46.350019 Epoch 36  	Train Loss = 15.94750 Val Loss = 17.54426
+2026-07-01 14:26:13.922260 Epoch 37  	Train Loss = 15.94042 Val Loss = 17.55420
+2026-07-01 14:27:41.480948 Epoch 38  	Train Loss = 15.93986 Val Loss = 17.55423
+2026-07-01 14:29:09.056753 Epoch 39  	Train Loss = 15.93064 Val Loss = 17.56647
+2026-07-01 14:30:36.576576 Epoch 40  	Train Loss = 15.92727 Val Loss = 17.55326
+2026-07-01 14:32:04.136104 Epoch 41  	Train Loss = 15.92948 Val Loss = 17.56294
+2026-07-01 14:33:31.719123 Epoch 42  	Train Loss = 15.92516 Val Loss = 17.57711
+2026-07-01 14:34:59.302272 Epoch 43  	Train Loss = 15.91772 Val Loss = 17.55910
+2026-07-01 14:36:26.832203 Epoch 44  	Train Loss = 15.91926 Val Loss = 17.56879
+2026-07-01 14:37:54.373560 Epoch 45  	Train Loss = 15.91236 Val Loss = 17.56022
+2026-07-01 14:39:21.911624 Epoch 46  	Train Loss = 15.91114 Val Loss = 17.55644
+2026-07-01 14:40:49.439229 Epoch 47  	Train Loss = 15.91128 Val Loss = 17.55231
+2026-07-01 14:42:16.966993 Epoch 48  	Train Loss = 15.89875 Val Loss = 17.54748
+2026-07-01 14:43:44.444657 Epoch 49  	Train Loss = 15.90282 Val Loss = 17.54778
+2026-07-01 14:45:11.933762 Epoch 50  	Train Loss = 15.90155 Val Loss = 17.55541
+2026-07-01 14:46:39.441116 Epoch 51  	Train Loss = 15.89329 Val Loss = 17.55634
+2026-07-01 14:48:06.952714 Epoch 52  	Train Loss = 15.88835 Val Loss = 17.55172
+2026-07-01 14:49:34.478127 Epoch 53  	Train Loss = 15.88637 Val Loss = 17.55177
+2026-07-01 14:51:02.015602 Epoch 54  	Train Loss = 15.88317 Val Loss = 17.55167
+2026-07-01 14:52:29.563673 Epoch 55  	Train Loss = 15.88667 Val Loss = 17.55349
+2026-07-01 14:53:57.093285 Epoch 56  	Train Loss = 15.88537 Val Loss = 17.55085
+Early stopping at epoch: 56
+Best at epoch 36:
+Train Loss = 15.94750
+Train RMSE = 27.48476, MAE = 16.40997, MAPE = 11.75415
+Val Loss = 17.54426
+Val RMSE = 30.71290, MAE = 18.19033, MAPE = 11.72027
+
+=== Predicting on our test anchors ===
+Raw prediction array shape from STAEformer's predict(): (3388, 12, 307)
+Prediction value range: min=-87.32, max=832.96, mean=216.64 (should be real flow scale, not z-scores)
+Saved predictions to /home/ahuaripata/ta-temas-avanzados-ia/predictions/staeformer_preds.npy, shape=(3388, 12, 307), row order = test_anchors.npy order (DataLoader shuffle=False).
