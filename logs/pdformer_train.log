@@ -1,0 +1,235 @@
+nohup: no se tendrá en cuenta la entrada
+Downloading llvmlite (53.7MiB)
+Downloading numba (3.6MiB)
+Downloading scikit-learn (8.9MiB)
+Downloading scipy (33.7MiB)
+   Building fastdtw==0.3.4
+ Downloaded numba
+ Downloaded scikit-learn
+      Built fastdtw==0.3.4
+ Downloaded scipy
+ Downloaded llvmlite
+Installed 9 packages in 10ms
+/home/ahuaripata/ta-temas-avanzados-ia/.venv/lib/python3.11/site-packages/tslearn/bases/bases.py:16: UserWarning: h5py not installed, hdf5 features will not be supported.
+Install h5py to use hdf5 features: http://docs.h5py.org/
+  warn(h5py_msg)
+=== Phase E: PDFormer ===
+Device: cuda:0 (NVIDIA GeForce RTX 3080)
+[bridge] train: dropped 12 anchor(s) with < 12-step history available (PDFormer's own input_len filter).
+train: x=(10183, 12, 307, 9) y=(10183, 12, 307, 1)
+val: x=(3398, 12, 307, 9) y=(3398, 12, 307, 1)
+test: x=(3388, 12, 307, 9) y=(3388, 12, 307, 1)
+[OK] Bridge-windowed test targets exactly match test_targets.npy / test_anchors.npy.
+[aux] hop matrix (sh_mx) built from our adjacency, shape=(307, 307), max hop (clipped)=511
+[aux] DTW matrix ready, shape=(307, 307) (cached at /home/ahuaripata/ta-temas-avanzados-ia/dataset/processed/PEMS04_protocol/pdformer_aux/dtw_matrix.npy)
+/home/ahuaripata/ta-temas-avanzados-ia/.venv/lib/python3.11/site-packages/numba/np/ufunc/parallel.py:373: NumbaWarning: The TBB threading layer requires TBB version 2021 update 6 or later i.e., TBB_INTERFACE_VERSION >= 12060. Found TBB_INTERFACE_VERSION = 12050. The TBB threading layer is disabled.
+  warnings.warn(problem)
+[aux] pattern keys ready, shape=(16, 3, 1) (cached at /home/ahuaripata/ta-temas-avanzados-ia/dataset/processed/PEMS04_protocol/pdformer_aux/pattern_keys.npy, computed from OUR train split + OUR scaler)
+
+Training (published config: lr=0.001, batch_size=16, max_epochs=200, patience=50, set_loss=huber)...
+
+Epoch [1/200] train_loss=64838.0793 val_loss=68508.8955 lr=0.000201
+Epoch [2/200] train_loss=15254.7755 val_loss=49705.0686 lr=0.000401
+Epoch [3/200] train_loss=8019.1010 val_loss=45164.4345 lr=0.000600
+Epoch [4/200] train_loss=6412.1852 val_loss=45635.7549 lr=0.000800
+Epoch [5/200] train_loss=6763.5458 val_loss=41507.7667 lr=0.000999
+Epoch [6/200] train_loss=6327.5088 val_loss=41238.4940 lr=0.000998
+Epoch [7/200] train_loss=6629.0602 val_loss=37386.4679 lr=0.000997
+Epoch [8/200] train_loss=6351.9947 val_loss=37783.5353 lr=0.000996
+Epoch [9/200] train_loss=6486.9675 val_loss=36251.6286 lr=0.000996
+Epoch [10/200] train_loss=6377.4952 val_loss=36428.1791 lr=0.000994
+Epoch [11/200] train_loss=6643.0634 val_loss=31953.1045 lr=0.000993
+Epoch [12/200] train_loss=6397.0616 val_loss=32211.0562 lr=0.000992
+Epoch [13/200] train_loss=6670.6890 val_loss=27072.8135 lr=0.000991
+Epoch [14/200] train_loss=6496.2825 val_loss=27175.5760 lr=0.000989
+Epoch [15/200] train_loss=6661.7560 val_loss=23099.2655 lr=0.000988
+Epoch [16/200] train_loss=6538.6658 val_loss=23440.0742 lr=0.000986
+Epoch [17/200] train_loss=6715.6164 val_loss=20003.1662 lr=0.000984
+Epoch [18/200] train_loss=6589.6958 val_loss=19727.8505 lr=0.000982
+Epoch [19/200] train_loss=6707.0588 val_loss=16787.2066 lr=0.000980
+Epoch [20/200] train_loss=6637.6936 val_loss=16723.1299 lr=0.000978
+Epoch [21/200] train_loss=6887.4265 val_loss=11429.7752 lr=0.000976
+Epoch [22/200] train_loss=6690.1350 val_loss=11628.5997 lr=0.000973
+Epoch [23/200] train_loss=6822.0556 val_loss=6910.7777 lr=0.000971
+Epoch [24/200] train_loss=6720.2485 val_loss=7020.9764 lr=0.000968
+Epoch [25/200] train_loss=6679.3785 val_loss=6909.2655 lr=0.000966
+Epoch [26/200] train_loss=6638.7121 val_loss=7202.3600 lr=0.000963
+Epoch [27/200] train_loss=6590.3623 val_loss=6889.2548 lr=0.000960
+Epoch [28/200] train_loss=6555.7384 val_loss=6696.0757 lr=0.000957
+Epoch [29/200] train_loss=6550.9401 val_loss=6651.0212 lr=0.000954
+Epoch [30/200] train_loss=6515.5657 val_loss=6711.2940 lr=0.000951
+Epoch [31/200] train_loss=6476.6201 val_loss=6657.2547 lr=0.000948
+Epoch [32/200] train_loss=6456.0198 val_loss=6589.4708 lr=0.000944
+Epoch [33/200] train_loss=6415.5542 val_loss=6565.9541 lr=0.000941
+Epoch [34/200] train_loss=6400.4687 val_loss=6511.6934 lr=0.000937
+Epoch [35/200] train_loss=6357.3490 val_loss=6715.1869 lr=0.000934
+Epoch [36/200] train_loss=6343.1893 val_loss=6455.3655 lr=0.000930
+Epoch [37/200] train_loss=6317.0005 val_loss=6393.3587 lr=0.000926
+Epoch [38/200] train_loss=6294.7464 val_loss=6592.2038 lr=0.000922
+Epoch [39/200] train_loss=6251.3018 val_loss=6369.0148 lr=0.000918
+Epoch [40/200] train_loss=6244.4829 val_loss=6310.9353 lr=0.000914
+Epoch [41/200] train_loss=6199.4324 val_loss=6297.4371 lr=0.000910
+Epoch [42/200] train_loss=6187.7670 val_loss=6300.2256 lr=0.000906
+Epoch [43/200] train_loss=6168.2943 val_loss=6407.8568 lr=0.000901
+Epoch [44/200] train_loss=6150.3034 val_loss=6261.2314 lr=0.000897
+Epoch [45/200] train_loss=6121.5724 val_loss=6160.2933 lr=0.000892
+Epoch [46/200] train_loss=6104.6003 val_loss=6177.0681 lr=0.000888
+Epoch [47/200] train_loss=6101.6705 val_loss=6265.8561 lr=0.000883
+Epoch [48/200] train_loss=6079.8910 val_loss=6306.7619 lr=0.000878
+Epoch [49/200] train_loss=6067.5642 val_loss=6238.0040 lr=0.000873
+Epoch [50/200] train_loss=6024.3603 val_loss=6297.9620 lr=0.000868
+Epoch [51/200] train_loss=6011.6229 val_loss=6096.2954 lr=0.000863
+Epoch [52/200] train_loss=6012.4208 val_loss=6103.9619 lr=0.000858
+Epoch [53/200] train_loss=5964.4664 val_loss=6120.0212 lr=0.000853
+Epoch [54/200] train_loss=5962.3849 val_loss=6105.5097 lr=0.000848
+Epoch [55/200] train_loss=5954.8784 val_loss=6113.3867 lr=0.000842
+Epoch [56/200] train_loss=5939.6745 val_loss=6032.6325 lr=0.000837
+Epoch [57/200] train_loss=5937.7097 val_loss=6077.5047 lr=0.000831
+Epoch [58/200] train_loss=5920.2704 val_loss=6036.8613 lr=0.000826
+Epoch [59/200] train_loss=5904.9775 val_loss=6213.7815 lr=0.000820
+Epoch [60/200] train_loss=5889.2112 val_loss=6055.0920 lr=0.000815
+Epoch [61/200] train_loss=5880.5079 val_loss=6010.0382 lr=0.000809
+Epoch [62/200] train_loss=5859.1547 val_loss=6010.3443 lr=0.000803
+Epoch [63/200] train_loss=5852.4023 val_loss=6033.3468 lr=0.000797
+Epoch [64/200] train_loss=5853.2718 val_loss=5948.7175 lr=0.000791
+Epoch [65/200] train_loss=5834.3148 val_loss=6111.5997 lr=0.000785
+Epoch [66/200] train_loss=5828.2982 val_loss=6028.0018 lr=0.000779
+Epoch [67/200] train_loss=5817.5676 val_loss=5955.8524 lr=0.000773
+Epoch [68/200] train_loss=5806.3546 val_loss=6015.0848 lr=0.000767
+Epoch [69/200] train_loss=5799.0991 val_loss=5971.4248 lr=0.000761
+Epoch [70/200] train_loss=5785.5669 val_loss=6073.7808 lr=0.000754
+Epoch [71/200] train_loss=5785.2038 val_loss=5978.0877 lr=0.000748
+Epoch [72/200] train_loss=5773.7989 val_loss=6092.8027 lr=0.000742
+Epoch [73/200] train_loss=5768.4184 val_loss=6031.3520 lr=0.000735
+Epoch [74/200] train_loss=5768.0590 val_loss=5954.7175 lr=0.000729
+Epoch [75/200] train_loss=5746.2381 val_loss=6036.8157 lr=0.000722
+Epoch [76/200] train_loss=5735.7302 val_loss=5895.3812 lr=0.000716
+Epoch [77/200] train_loss=5731.3604 val_loss=6205.3700 lr=0.000709
+Epoch [78/200] train_loss=5721.0503 val_loss=5907.1985 lr=0.000702
+Epoch [79/200] train_loss=5715.5922 val_loss=5909.3744 lr=0.000696
+Epoch [80/200] train_loss=5718.4829 val_loss=5948.5040 lr=0.000689
+Epoch [81/200] train_loss=5710.7223 val_loss=5931.6003 lr=0.000682
+Epoch [82/200] train_loss=5699.2707 val_loss=5899.2227 lr=0.000676
+Epoch [83/200] train_loss=5690.8864 val_loss=6007.0450 lr=0.000669
+Epoch [84/200] train_loss=5683.0003 val_loss=5885.3252 lr=0.000662
+Epoch [85/200] train_loss=5684.2226 val_loss=5870.6600 lr=0.000655
+Epoch [86/200] train_loss=5664.6080 val_loss=5849.9382 lr=0.000648
+Epoch [87/200] train_loss=5671.3990 val_loss=5872.8342 lr=0.000641
+Epoch [88/200] train_loss=5665.3319 val_loss=5854.4099 lr=0.000634
+Epoch [89/200] train_loss=5655.8887 val_loss=5877.2313 lr=0.000627
+Epoch [90/200] train_loss=5637.1527 val_loss=5862.7097 lr=0.000620
+Epoch [91/200] train_loss=5639.0504 val_loss=5865.7255 lr=0.000613
+Epoch [92/200] train_loss=5634.1352 val_loss=5898.7580 lr=0.000606
+Epoch [93/200] train_loss=5622.0193 val_loss=5850.4769 lr=0.000599
+Epoch [94/200] train_loss=5605.9730 val_loss=5868.5957 lr=0.000592
+Epoch [95/200] train_loss=5599.5033 val_loss=5870.5349 lr=0.000585
+Epoch [96/200] train_loss=5604.6005 val_loss=5799.4122 lr=0.000578
+Epoch [97/200] train_loss=5609.3246 val_loss=5875.5997 lr=0.000571
+Epoch [98/200] train_loss=5605.8447 val_loss=5900.5326 lr=0.000564
+Epoch [99/200] train_loss=5604.6568 val_loss=5841.7959 lr=0.000557
+Epoch [100/200] train_loss=5595.2198 val_loss=5816.6972 lr=0.000550
+Epoch [101/200] train_loss=5591.9813 val_loss=5832.8763 lr=0.000543
+Epoch [102/200] train_loss=5580.0821 val_loss=5887.5300 lr=0.000536
+Epoch [103/200] train_loss=5581.3483 val_loss=5818.4098 lr=0.000529
+Epoch [104/200] train_loss=5571.9676 val_loss=5808.0545 lr=0.000522
+Epoch [105/200] train_loss=5565.1521 val_loss=5811.4897 lr=0.000515
+Epoch [106/200] train_loss=5555.8038 val_loss=5831.3865 lr=0.000508
+Epoch [107/200] train_loss=5556.4171 val_loss=6144.5262 lr=0.000501
+Epoch [108/200] train_loss=5547.1108 val_loss=5802.0511 lr=0.000494
+Epoch [109/200] train_loss=5538.7531 val_loss=5826.6686 lr=0.000487
+Epoch [110/200] train_loss=5543.7487 val_loss=5850.5085 lr=0.000480
+Epoch [111/200] train_loss=5532.5943 val_loss=5836.7527 lr=0.000473
+Epoch [112/200] train_loss=5530.6231 val_loss=5799.1029 lr=0.000466
+Epoch [113/200] train_loss=5525.3409 val_loss=5851.8583 lr=0.000459
+Epoch [114/200] train_loss=5523.1041 val_loss=5795.0134 lr=0.000452
+Epoch [115/200] train_loss=5518.7386 val_loss=5800.3971 lr=0.000445
+Epoch [116/200] train_loss=5505.8355 val_loss=5783.7079 lr=0.000438
+Epoch [117/200] train_loss=5512.2437 val_loss=5800.1730 lr=0.000431
+Epoch [118/200] train_loss=5502.4407 val_loss=5820.5478 lr=0.000424
+Epoch [119/200] train_loss=5503.1683 val_loss=5784.9817 lr=0.000418
+Epoch [120/200] train_loss=5495.9672 val_loss=5808.3332 lr=0.000411
+Epoch [121/200] train_loss=5490.9328 val_loss=5774.9502 lr=0.000404
+Epoch [122/200] train_loss=5483.4651 val_loss=5823.5108 lr=0.000398
+Epoch [123/200] train_loss=5489.9292 val_loss=5808.0303 lr=0.000391
+Epoch [124/200] train_loss=5475.0153 val_loss=5816.2205 lr=0.000384
+Epoch [125/200] train_loss=5463.3536 val_loss=5791.1328 lr=0.000378
+Epoch [126/200] train_loss=5466.1352 val_loss=5769.6766 lr=0.000371
+Epoch [127/200] train_loss=5474.5609 val_loss=5810.0323 lr=0.000365
+Epoch [128/200] train_loss=5465.0782 val_loss=5823.2230 lr=0.000358
+Epoch [129/200] train_loss=5454.9570 val_loss=5776.9444 lr=0.000352
+Epoch [130/200] train_loss=5450.3755 val_loss=5783.5955 lr=0.000346
+Epoch [131/200] train_loss=5455.2115 val_loss=5753.2643 lr=0.000339
+Epoch [132/200] train_loss=5446.3668 val_loss=5754.1641 lr=0.000333
+Epoch [133/200] train_loss=5439.7266 val_loss=5779.7225 lr=0.000327
+Epoch [134/200] train_loss=5438.1000 val_loss=5760.0545 lr=0.000321
+Epoch [135/200] train_loss=5440.2623 val_loss=5809.6224 lr=0.000315
+Epoch [136/200] train_loss=5432.0547 val_loss=5752.3503 lr=0.000309
+Epoch [137/200] train_loss=5430.5763 val_loss=5757.6590 lr=0.000303
+Epoch [138/200] train_loss=5424.7023 val_loss=5750.3520 lr=0.000297
+Epoch [139/200] train_loss=5424.6654 val_loss=5821.1007 lr=0.000291
+Epoch [140/200] train_loss=5420.1871 val_loss=5736.0294 lr=0.000285
+Epoch [141/200] train_loss=5422.1907 val_loss=5763.8392 lr=0.000280
+Epoch [142/200] train_loss=5413.5855 val_loss=5803.9143 lr=0.000274
+Epoch [143/200] train_loss=5407.5752 val_loss=5766.3784 lr=0.000269
+Epoch [144/200] train_loss=5402.8343 val_loss=5772.6503 lr=0.000263
+Epoch [145/200] train_loss=5408.0635 val_loss=5776.1186 lr=0.000258
+Epoch [146/200] train_loss=5401.8482 val_loss=5750.7726 lr=0.000252
+Epoch [147/200] train_loss=5395.8133 val_loss=5751.0664 lr=0.000247
+Epoch [148/200] train_loss=5392.5270 val_loss=5786.6077 lr=0.000242
+Epoch [149/200] train_loss=5388.7258 val_loss=5784.7165 lr=0.000237
+Epoch [150/200] train_loss=5387.2624 val_loss=5738.8993 lr=0.000232
+Epoch [151/200] train_loss=5386.2524 val_loss=5729.0245 lr=0.000227
+Epoch [152/200] train_loss=5382.2572 val_loss=5755.5025 lr=0.000222
+Epoch [153/200] train_loss=5381.0309 val_loss=5728.1767 lr=0.000217
+Epoch [154/200] train_loss=5382.5719 val_loss=5777.3696 lr=0.000212
+Epoch [155/200] train_loss=5383.1921 val_loss=5726.4237 lr=0.000208
+Epoch [156/200] train_loss=5370.8628 val_loss=5719.8169 lr=0.000203
+Epoch [157/200] train_loss=5370.2545 val_loss=5745.9133 lr=0.000199
+Epoch [158/200] train_loss=5367.5601 val_loss=5733.8080 lr=0.000194
+Epoch [159/200] train_loss=5359.0187 val_loss=5729.5473 lr=0.000190
+Epoch [160/200] train_loss=5360.7190 val_loss=5757.4875 lr=0.000186
+Epoch [161/200] train_loss=5363.5115 val_loss=5767.3692 lr=0.000182
+Epoch [162/200] train_loss=5357.2051 val_loss=5744.1425 lr=0.000178
+Epoch [163/200] train_loss=5353.4531 val_loss=5722.8820 lr=0.000174
+Epoch [164/200] train_loss=5356.6551 val_loss=5727.5046 lr=0.000170
+Epoch [165/200] train_loss=5353.0972 val_loss=5715.9845 lr=0.000166
+Epoch [166/200] train_loss=5353.3579 val_loss=5749.4530 lr=0.000163
+Epoch [167/200] train_loss=5348.3333 val_loss=5725.7286 lr=0.000159
+Epoch [168/200] train_loss=5349.0163 val_loss=5717.9635 lr=0.000156
+Epoch [169/200] train_loss=5346.8190 val_loss=5733.5949 lr=0.000152
+Epoch [170/200] train_loss=5342.0945 val_loss=5729.7199 lr=0.000149
+Epoch [171/200] train_loss=5332.1908 val_loss=5748.7128 lr=0.000146
+Epoch [172/200] train_loss=5333.2344 val_loss=5734.9027 lr=0.000143
+Epoch [173/200] train_loss=5338.2879 val_loss=5722.9733 lr=0.000140
+Epoch [174/200] train_loss=5333.7372 val_loss=5719.6447 lr=0.000137
+Epoch [175/200] train_loss=5336.9245 val_loss=5722.4350 lr=0.000134
+Epoch [176/200] train_loss=5331.3832 val_loss=5718.8428 lr=0.000132
+Epoch [177/200] train_loss=5332.6111 val_loss=5722.0862 lr=0.000129
+Epoch [178/200] train_loss=5327.9533 val_loss=5742.3593 lr=0.000127
+Epoch [179/200] train_loss=5329.8235 val_loss=5704.0275 lr=0.000124
+Epoch [180/200] train_loss=5325.7881 val_loss=5710.2136 lr=0.000122
+Epoch [181/200] train_loss=5315.8683 val_loss=5710.5533 lr=0.000120
+Epoch [182/200] train_loss=5326.7237 val_loss=5719.9795 lr=0.000118
+Epoch [183/200] train_loss=5321.2960 val_loss=5782.7634 lr=0.000116
+Epoch [184/200] train_loss=5323.9263 val_loss=5721.8807 lr=0.000114
+Epoch [185/200] train_loss=5314.4393 val_loss=5709.0212 lr=0.000112
+Epoch [186/200] train_loss=5315.5172 val_loss=5711.8298 lr=0.000111
+Epoch [187/200] train_loss=5311.7373 val_loss=5718.8418 lr=0.000109
+Epoch [188/200] train_loss=5314.1769 val_loss=5775.0607 lr=0.000108
+Epoch [189/200] train_loss=5308.2694 val_loss=5705.4349 lr=0.000107
+Epoch [190/200] train_loss=5316.1142 val_loss=5706.0371 lr=0.000106
+Epoch [191/200] train_loss=5309.9085 val_loss=5713.3047 lr=0.000104
+Epoch [192/200] train_loss=5316.0407 val_loss=5717.7771 lr=0.000104
+Epoch [193/200] train_loss=5304.1182 val_loss=5717.7776 lr=0.000103
+Epoch [194/200] train_loss=5304.6050 val_loss=5712.5504 lr=0.000102
+Epoch [195/200] train_loss=5306.3265 val_loss=5713.1456 lr=0.000101
+Epoch [196/200] train_loss=5309.3796 val_loss=5704.7688 lr=0.000101
+Epoch [197/200] train_loss=5302.5999 val_loss=5714.9191 lr=0.000100
+Epoch [198/200] train_loss=5306.3175 val_loss=5719.0960 lr=0.000100
+Epoch [199/200] train_loss=5303.4580 val_loss=5703.9076 lr=0.000100
+Epoch [200/200] train_loss=5307.4848 val_loss=5706.5129 lr=0.000100
+
+=== Predicting on our test anchors ===
+Raw prediction array shape: (3388, 12, 307)
+Prediction value range: min=-3391.64, max=130840.21, mean=34170.83 (should be real flow scale, not z-scores)
+Saved predictions to /home/ahuaripata/ta-temas-avanzados-ia/predictions/pdformer_preds.npy, shape=(3388, 12, 307), row order = test_anchors.npy order (DataLoader shuffle=False).
