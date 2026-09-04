@@ -1,6 +1,4 @@
-# ta-temas-avanzados-ia
-
-Traffic forecasting with Graph Machine Learning.
+# Traffic forecasting with Graph Machine Learning.
 
 ## Requirements
 
