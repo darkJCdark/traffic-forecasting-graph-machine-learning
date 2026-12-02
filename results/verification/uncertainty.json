@@ -1,0 +1,70 @@
+{
+  "train_end": 10195,
+  "val_end": 13593,
+  "raw_dtype": "float64",
+  "scaler_code_path": {
+    "mean": 207.23694919748934,
+    "std": 156.4840869231622
+  },
+  "scaler_float64": {
+    "mean": 207.23694919748934,
+    "std": 156.4840869231622
+  },
+  "ols_P_on_STAEformer": {
+    "slope": 155.81453526494036,
+    "intercept": 419.82820391285367
+  },
+  "pdformer_rescored_code_scaler": {
+    "mae": 18.324530200633898,
+    "rmse": 30.08835014432018,
+    "mape_pct": 11.99096968423355
+  },
+  "pdformer_rescored_ols_scaler": {
+    "mae": 18.384040834317563,
+    "rmse": 30.1354424063327,
+    "mape_pct": 12.037294603937326
+  },
+  "pdformer_rescored_float64_scaler": {
+    "mae": 18.324530200633898,
+    "rmse": 30.08835014432018,
+    "mape_pct": 11.99096968423355
+  },
+  "mean_bias_rescored_minus_observed": -0.39837469342615084,
+  "bootstrap": {
+    "block_len": 288,
+    "B": 4000,
+    "n_anchors": 3388,
+    "mae_point": {
+      "weekly_HA": 26.07805063262301,
+      "STAEformer": 18.28259891553486,
+      "PDFormer_rescored": 18.324530200633898
+    },
+    "mae_ci95": {
+      "weekly_HA": [
+        24.137552799424213,
+        28.07863056267226
+      ],
+      "STAEformer": [
+        17.40909491864449,
+        18.779929647715477
+      ],
+      "PDFormer_rescored": [
+        17.437491224281363,
+        18.845921515518164
+      ]
+    },
+    "reduction_vs_weekly_STAEformer_ci95": [
+      0.25002865204136143,
+      0.3600897864291797
+    ],
+    "reduction_vs_weekly_PDFormer_ci95": [
+      0.24796350635986694,
+      0.35730614570046043
+    ],
+    "mae_diff_STAEformer_minus_PDFormer_ci95": [
+      -0.11342068414355956,
+      0.015312862489825467
+    ],
+    "mae_diff_point": -0.04193128509903943
+  }
+}

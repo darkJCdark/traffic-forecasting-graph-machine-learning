@@ -1,0 +1,57 @@
+{
+  "n_test_anchors": 3388,
+  "train_flow_mean": 207.24,
+  "train_flow_std": 156.48,
+  "staeformer": {
+    "mae": 18.28,
+    "rmse": 30.52,
+    "mape_pct": 12.03
+  },
+  "pdformer_raw": {
+    "min": -3391.6,
+    "max": 130840.2,
+    "mean_ratio_pred_over_obs": 157.24,
+    "corr": 0.981
+  },
+  "pdformer_rescaled_train_stats": {
+    "mae": 18.32,
+    "rmse": 30.09,
+    "mape_pct": 11.99
+  },
+  "pdformer_rescaled_full_series_stats": {
+    "mae": 18.48,
+    "rmse": 30.17,
+    "mape_pct": 11.95
+  },
+  "pdformer_last_logged_epoch": {
+    "epoch": 200,
+    "train_loss": 5307.4848,
+    "val_loss": 5706.5129,
+    "implied_train_mae": 16.96,
+    "implied_val_mae": 18.24
+  },
+  "weekly_historical_average": {
+    "mae": 26.08,
+    "rmse": 41.7,
+    "mape_pct": 17.42
+  },
+  "window_historical_average_protocol": {
+    "mae": 38.54,
+    "rmse": 56.8,
+    "mape_pct": 28.2
+  },
+  "graph": {
+    "nodes": 307,
+    "edges": 340,
+    "components": 12,
+    "density_pct": 0.72,
+    "pdformer_mask_blocked_pairs_pct": 92.6
+  },
+  "flow": {
+    "timesteps": 16992,
+    "max": 919.0,
+    "test_max": 912.0,
+    "mean": 211.7,
+    "std": 158.1
+  }
+}

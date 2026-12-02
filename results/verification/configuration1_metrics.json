@@ -1,0 +1,21 @@
+{
+  "source": "notebooks/Entregable_4_Grupo_5.ipynb (saved outputs of cells 27 and 39)",
+  "configuration": "Configuration 1: chronological 60/20/20, zeros linearly interpolated, 12-step input -> 3-step output (horizon=3, 15 min), metrics averaged over those 3 steps (notebook cell 22: horizon = 3)",
+  "metrics": {
+    "stgcn": {
+      "MAE": 29.7,
+      "RMSE": 45.92,
+      "MAPE (%)": 28.95
+    },
+    "historical_average_window": {
+      "MAE": 28.15,
+      "RMSE": 41.65,
+      "MAPE (%)": 21.27
+    },
+    "lsttn_adapted": {
+      "MAE": 18.04,
+      "RMSE": 28.47,
+      "MAPE (%)": 13.26
+    }
+  }
+}

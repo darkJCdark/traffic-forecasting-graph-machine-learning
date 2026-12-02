@@ -1,0 +1,73 @@
+{
+  "config1_n_windows": 3376,
+  "config1_window_HA_3steps": {
+    "mae": 28.15,
+    "rmse": 41.65,
+    "mape": 21.27
+  },
+  "config1_weekly_HA_3steps": {
+    "mae": 26.14,
+    "rmse": 42.17,
+    "mape": 18.56
+  },
+  "config2_staeformer_12steps": {
+    "mae": 18.28,
+    "rmse": 30.52,
+    "mape": 12.03
+  },
+  "config2_staeformer_first3steps": {
+    "mae": 17.13,
+    "rmse": 28.17,
+    "mape": 11.34
+  },
+  "config2_staeformer_step3_15min": {
+    "mae": 17.54,
+    "rmse": 29.03,
+    "mape": 11.61
+  },
+  "config2_pdformer_rescaled_12steps": {
+    "mae": 18.32,
+    "rmse": 30.09,
+    "mape": 11.99
+  },
+  "config2_pdformer_rescaled_first3steps": {
+    "mae": 17.09,
+    "rmse": 27.9,
+    "mape": 11.29
+  },
+  "config2_pdformer_rescaled_step3_15min": {
+    "mae": 17.54,
+    "rmse": 28.74,
+    "mape": 11.54
+  },
+  "config2_weekly_HA_12steps": {
+    "mae": 26.08,
+    "rmse": 41.7,
+    "mape": 17.42
+  },
+  "config2_weekly_HA_first3steps": {
+    "mae": 26.07,
+    "rmse": 41.69,
+    "mape": 17.42
+  },
+  "config2_weekly_HA_step3_15min": {
+    "mae": 26.07,
+    "rmse": 41.69,
+    "mape": 17.42
+  },
+  "config2_window_HA_12steps": {
+    "mae": 38.54,
+    "rmse": 56.8,
+    "mape": 28.2
+  },
+  "config2_window_HA_first3steps": {
+    "mae": 28.41,
+    "rmse": 41.93,
+    "mape": 19.98
+  },
+  "config2_window_HA_step3_15min": {
+    "mae": 30.67,
+    "rmse": 44.96,
+    "mape": 21.73
+  }
+}

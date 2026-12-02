@@ -1,0 +1,68 @@
+{
+ "config": "Configuration 1 (notebook), GCN simple, numpy/scipy CPU re-implementation, 100 epochs",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "runs": [
+  {
+   "seed": 0,
+   "epochs": 100,
+   "n_test_windows": 3376,
+   "mae": 29.52733500062402,
+   "rmse": 45.729170785871894,
+   "mape_pct": 29.54201709285063,
+   "train_seconds": 895.7797846794128
+  },
+  {
+   "seed": 1,
+   "epochs": 100,
+   "n_test_windows": 3376,
+   "mae": 29.482547088793602,
+   "rmse": 45.72799241307412,
+   "mape_pct": 31.22557495633466,
+   "train_seconds": 896.2452754974365
+  },
+  {
+   "seed": 2,
+   "epochs": 100,
+   "n_test_windows": 3376,
+   "mae": 29.703360839697112,
+   "rmse": 45.8046190745169,
+   "mape_pct": 32.54443845375494,
+   "train_seconds": 894.1298034191132
+  },
+  {
+   "seed": 3,
+   "epochs": 100,
+   "n_test_windows": 3376,
+   "mae": 29.34298042260834,
+   "rmse": 45.623193615312864,
+   "mape_pct": 30.770389603541854,
+   "train_seconds": 892.1684334278107
+  },
+  {
+   "seed": 4,
+   "epochs": 100,
+   "n_test_windows": 3376,
+   "mae": 29.557242638102984,
+   "rmse": 45.85362630899598,
+   "mape_pct": 29.606055221500338,
+   "train_seconds": 893.5241086483002
+  }
+ ],
+ "mae_mean": 29.522693197965207,
+ "mae_sd": 0.13015797960825518,
+ "mae_min": 29.34298042260834,
+ "mae_max": 29.703360839697112,
+ "rmse_mean": 45.74772043955435,
+ "rmse_sd": 0.08759811995557064,
+ "mape_mean": 30.73769506559649,
+ "mape_sd": 1.2463618999419919,
+ "notebook_reported_mae": 29.7,
+ "weekly_ha_mae": 26.14,
+ "gap_vs_weekly_ha_pct_mean": 12.940677880509588
+}
